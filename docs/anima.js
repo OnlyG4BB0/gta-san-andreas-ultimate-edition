@@ -29,8 +29,8 @@
   const arte = $$('.finestra img'); let q = 0;
   addEventListener('load', () => arte.forEach(i => { if (i.dataset.src) i.src = i.dataset.src; }));
   if (!calmo) setInterval(() => {
-    if (document.hidden || scrollY > scena.offsetHeight) return; const n = (q + 1) % arte.length; if (!arte[n].complete || !arte[n].naturalWidth) return;
-    arte[q].classList.remove('su'); arte[n].classList.add('su'); q = n;
+    if (document.hidden || scrollY > scena.offsetHeight) return; const n = (q + 1) % arte.length; if (!arte[n].src) return;
+    arte[n].decode().then(() => { arte[q].classList.remove('su'); arte[n].classList.add('su'); q = n; }).catch(() => {});
   }, 5600);
 
   // --- nastri: scorrono da soli e accelerano con lo scroll ---
@@ -47,7 +47,7 @@
   const scorri = () => {
     if (corsa) { const v = vicino.getBoundingClientRect(); if (v.top < innerHeight && v.bottom > 0) pista.style.transform = `translate3d(${-corsa * tra(-v.top / (v.height - innerHeight), 0, 1)}px,0,0)`; }
     const vh = innerHeight; testa.classList.toggle('piena', scrollY > scena.offsetHeight - vh * .9); if (scrollY < scena.offsetHeight) apri();
-    for (const r of righe) { const b = r.getBoundingClientRect(); if (b.bottom < -50 || b.top > vh + 50) continue; const p = calmo ? 1 : tra((vh * .86 - b.top) / (vh * .46), 0, 1); r.firstElementChild.style.setProperty('--p', p.toFixed(3)); r.classList.toggle('piena', p >= 1); if (p > .3) r.classList.add('vista'); }
+    for (const r of righe) { const b = r.getBoundingClientRect(); if (b.bottom < -50 || b.top > vh + 50) continue; const p = calmo ? 1 : tra((vh * .86 - b.top) / (vh * .46), 0, 1); r.firstElementChild.style.setProperty('--p', p.toFixed(3)); r.classList.toggle('piena', p >= 1); if (p > .3) mostraRiga(r); }
     const b = quadro.getBoundingClientRect(); quadro.style.setProperty('--q', calmo ? 0 : tra((b.top - vh * .22) / (vh * .6), 0, 1).toFixed(3));
   };
 
@@ -66,7 +66,16 @@
   const conta = () => $$('.cifre b').forEach(b => { const a = +b.dataset.da, z = +b.dataset.a, d = +b.dataset.d; b.textContent = num(mix(a, z, dolce(tra(gr - 1, 0, 1))), d); });
 
   // --- comparse ---
-  const occhio = new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) return; occhio.unobserve(e.target); if (e.target === tela) grVia = true; else e.target.classList.add('vista'); }), { threshold: .35 });
+  // una foto compare solo quando e' scaricata e pronta: altrimenti l'animazione passa sul riquadro vuoto e la foto spunta di colpo
+  const pronta = i => { i.loading = 'eager'; return Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 8000))]); };
+  const mostraRiga = r => { if (r.dataset.via) return; r.dataset.via = 1; pronta(r.querySelector('img')).then(() => r.classList.add('vista')); };
+  const occhio = new IntersectionObserver(l => l.forEach(e => {
+    const x = e.target; if (!e.isIntersecting) return; occhio.unobserve(x);
+    if (x === tela) grVia = true; else if (x.classList.contains('foto')) pronta(x.querySelector('img')).then(() => requestAnimationFrame(() => x.classList.add('vista'))); else x.classList.add('vista');
+  }), { threshold: .2 });
+  // le immagini partono in anticipo, due schermate prima. Si osserva il riquadro: una foto nascosta dal ritaglio per il browser non e' mai visibile
+  const avanti = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { avanti.unobserve(e.target); e.target.querySelector('img').loading = 'eager'; } }), { rootMargin: '200% 0px' });
+  $$('.foto, .riga').forEach(i => avanti.observe(i));
   $$('.su-ora').forEach(x => { x.innerHTML = `<span>${x.innerHTML}</span>`; occhio.observe(x); }); occhio.observe(tela); $$('.foto').forEach(x => occhio.observe(x));
 
   // --- galleria ingrandita: clic, frecce, trascinamento ---

@@ -218,3 +218,11 @@ pre{background:var(--pannello);padding:16px 18px;overflow-x:auto;margin:16px 0}c
  html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
  .scena{height:auto}.fissa{position:relative}
 }
+
+/* elenco delle mod e guida */
+.schede{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 30px}
+.scheda{border-top:1px solid var(--linea);padding:14px 0 16px}.scheda a{font-weight:700;color:var(--testo)}.legale .scheda p{margin:4px 0 2px}.scheda small{color:var(--testo2)}
+.legale.larga .in{max-width:1120px}.legale.larga .in>p{max-width:46em}
+.legale figure{margin:26px 0}.legale figure img{width:100%;height:auto}.legale figcaption{color:var(--testo2);margin-top:8px;font-size:.95rem}
+.legale ol{padding-left:1.3em}.legale ol li{color:#d5cfdc}.legale .tasto{margin-top:28px}
+.legale h1+p{margin-top:22px}
