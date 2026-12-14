@@ -88,7 +88,13 @@
     dia.addEventListener('keydown', e => { if (e.key === 'ArrowRight') mostra(i + 1); if (e.key === 'ArrowLeft') mostra(i - 1); });
     dia.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true }); dia.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) mostra(i + (d < 0 ? 1 : -1)); });
   }
-  const menu = $('.menu'); menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.open = false; }); document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+  // --- menu del telefono: scende da sotto la testata e risale; si chiude davvero solo a fine corsa ---
+  const menu = $('.menu'), voce = menu.querySelector('summary'), foglio = menu.querySelector('div'); let fineMenu = 0;
+  const chiudi = () => { if (!menu.open || !menu.classList.contains('giu')) return; menu.classList.remove('giu'); clearTimeout(fineMenu); if (calmo) menu.open = false; else fineMenu = setTimeout(() => menu.open = false, 440); };
+  const scendi = () => { clearTimeout(fineMenu); menu.open = true; foglio.offsetHeight; menu.classList.add('giu'); };
+  voce.addEventListener('click', e => { e.preventDefault(); menu.classList.contains('giu') ? chiudi() : scendi(); });
+  menu.addEventListener('click', e => { if (e.target.tagName === 'A') chiudi(); }); document.addEventListener('click', e => { if (!menu.contains(e.target)) chiudi(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { chiudi(); voce.focus(); } });
 
   let prima = performance.now();
   const giro = t => {

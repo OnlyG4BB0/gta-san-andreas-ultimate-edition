@@ -189,7 +189,9 @@ pre{background:var(--pannello);padding:16px 18px;overflow-x:auto;margin:16px 0}c
  .testa nav a:not(.tasto){display:none}
  .menu{display:block;border:0!important}.menu summary{padding:11px 14px 9px;min-height:44px;font-family:var(--titoli);font-stretch:condensed;font-weight:700;font-size:1.15rem;line-height:1.3;box-shadow:inset 0 0 0 2px var(--testo)}.menu summary::after{display:none}
  .testa>.lingue{display:none}body:has(.legale) .testa>.lingue{display:flex}.menu .lingue{padding-top:16px;gap:4px;font-size:1.05rem}.menu div.lingue{position:static;background:none;border:0;max-height:none;overflow:visible}.menu .lingue a{border:0;font:600 1.05rem/1 "Segoe UI",system-ui,sans-serif;padding:12px}
- .menu[open] summary{background:var(--testo);color:#16110a}
+ .menu summary{transition:background-color .3s,color .3s}.menu.giu summary,html:not(.anima) .menu[open] summary{background:var(--testo);color:#16110a}
+ .anima .menu>div{transform:translateY(-100%);clip-path:inset(100% 0 0);transition:transform .42s cubic-bezier(.45,.05,.35,1),clip-path .42s cubic-bezier(.45,.05,.35,1)}
+ .anima .menu.giu>div{transform:none;clip-path:inset(0);transition-duration:.6s;transition-timing-function:var(--lento)}
  .menu div{position:absolute;inset:100% 0 auto;background:#0b0a0e;border-top:1px solid var(--linea);padding:8px 18px 20px;max-height:calc(100dvh - 70px);overflow-y:auto}
  .menu div a{display:block;padding:11px 0;color:var(--testo);text-decoration:none;font-family:var(--titoli);font-stretch:condensed;font-weight:700;font-size:1.9rem;line-height:1.15;border-bottom:1px solid var(--linea)}
  .tasto.piccolo{min-height:44px;display:inline-flex;align-items:center;padding-block:4px}
@@ -218,6 +220,12 @@ pre{background:var(--pannello);padding:16px 18px;overflow-x:auto;margin:16px 0}c
  html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
  .scena{height:auto}.fissa{position:relative}
 }
+
+/* barra di scorrimento nei colori del sito */
+html::-webkit-scrollbar{width:10px;height:10px}html::-webkit-scrollbar-track,html::-webkit-scrollbar-corner{background:var(--nero)}
+html::-webkit-scrollbar-thumb{background:#4b4458;border:solid var(--nero);border-width:0 3px}html::-webkit-scrollbar-thumb:hover{background:var(--giallo)}html::-webkit-scrollbar-button{display:none}
+.menu div::-webkit-scrollbar,.scorre::-webkit-scrollbar{width:4px;height:4px}.menu div::-webkit-scrollbar-thumb,.scorre::-webkit-scrollbar-thumb{background:#4b4458}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:#4b4458 #0b0a0e}}
 
 /* elenco delle mod e guida */
 .schede{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 30px}
