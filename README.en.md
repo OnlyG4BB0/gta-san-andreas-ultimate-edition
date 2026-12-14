@@ -44,7 +44,8 @@ The launcher contains no game files and no mods by others. The artwork it shows 
 The launcher is digitally signed by **OnlyG4BB0**, with a DigiCert timestamp. Download it only from here or from the site.
 
 - Certificate fingerprint: `4527AD68C36B9D8800A20DC596CA1E8BDF4CE863`
-- SHA-256 of version 1.1.3: `7aa2c0544a3050df7fc77f0a8f50cc977a7e248cae326cc43d4982fe47758350`
+- SHA-256 of version 1.2.0: `9d308dbb6771ce8aa41a01ed86ba7ad57f794b04dee5856ba4893535d9510301`
+- From 1.2.0 on, the launcher tells you when a new version is out and updates itself when you press Update. It only accepts files signed by OnlyG4BB0. You can turn the check off in Settings.
 
 If someone modifies the file, the launcher notices and warns you. The signature is self-made: Windows does not know the publisher yet and asks for confirmation on first start.
 

@@ -47,7 +47,8 @@ Il launcher è firmato digitalmente da **OnlyG4BB0**, con marca temporale DigiCe
 
 - Clic destro sul file, Proprietà, scheda Firme digitali: deve comparire OnlyG4BB0.
 - Impronta del certificato: `4527AD68C36B9D8800A20DC596CA1E8BDF4CE863`
-- SHA-256 della versione 1.1.3: `7aa2c0544a3050df7fc77f0a8f50cc977a7e248cae326cc43d4982fe47758350`
+- SHA-256 della versione 1.2.0: `9d308dbb6771ce8aa41a01ed86ba7ad57f794b04dee5856ba4893535d9510301`
+- Dalla 1.2.0 il launcher avvisa quando esce una versione nuova e si aggiorna da solo premendo Aggiorna. Accetta solo file firmati da OnlyG4BB0. Il controllo si spegne dalle Impostazioni.
 
 Se qualcuno modifica il file, il launcher se ne accorge e avvisa. La firma è autoprodotta: Windows non conosce ancora l'autore e al primo avvio chiede conferma.
 
