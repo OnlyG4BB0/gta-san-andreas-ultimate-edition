@@ -47,7 +47,7 @@ Il launcher è firmato digitalmente da **OnlyG4BB0**, con marca temporale DigiCe
 
 - Clic destro sul file, Proprietà, scheda Firme digitali: deve comparire OnlyG4BB0.
 - Impronta del certificato: `4527AD68C36B9D8800A20DC596CA1E8BDF4CE863`
-- SHA-256 della versione 1.2.0: `9d308dbb6771ce8aa41a01ed86ba7ad57f794b04dee5856ba4893535d9510301`
+- SHA-256 della versione 1.3.0: `eba271a32f4bfb3f956012214f200f775c94ef23a1c14c25c0030c7899f66518`
 - Dalla 1.2.0 il launcher avvisa quando esce una versione nuova e si aggiorna da solo premendo Aggiorna. Accetta solo file firmati da OnlyG4BB0. Il controllo si spegne dalle Impostazioni.
 
 Se qualcuno modifica il file, il launcher se ne accorge e avvisa. La firma è autoprodotta: Windows non conosce ancora l'autore e al primo avvio chiede conferma.
@@ -60,6 +60,18 @@ Oltre alle mod degli altri autori, l'edizione ne ha una sua, di OnlyG4BB0, in du
 - **Menu Ultimate Edition**: menu principale e di pausa rifatti, con le illustrazioni a tutto schermo. Segue la lingua scelta nel gioco.
 
 Le immagini vengono create sul tuo PC a partire da quelle della tua copia del gioco: non le distribuiamo noi.
+
+## Texture HD
+
+Dalla pagina Texture HD il launcher ingrandisce fino a quattro volte le texture della mappa e degli interni, con l'intelligenza artificiale e **sul PC di chi lo usa**. Le immagini nascono dalla sua copia del gioco: qui e nel sito non ce n'è nessuna da scaricare.
+
+| | Completa | Veloce |
+|---|---|---|
+| Cosa migliora | Tutta la mappa e gli interni | Le texture che coprono più mappa, come strade e muri |
+| Tempo con una RTX 3060 | Circa un'ora | Circa un quarto d'ora |
+| Spazio libero | 17 GB, poi ne occupa 9 | 7 GB |
+
+Il lavoro si può interrompere e riprendere, e le texture si tolgono dalla stessa pagina. Serve una scheda video con almeno 4 GB di memoria. L'IA è [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN): il launcher la scarica dalla sua pagina ufficiale e ne controlla l'impronta. Colori, grana e trasparenze originali vengono rimessi dal nostro procedimento.
 
 ## Le ottimizzazioni
 

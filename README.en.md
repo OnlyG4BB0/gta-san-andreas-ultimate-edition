@@ -44,10 +44,22 @@ The launcher contains no game files and no mods by others. The artwork it shows 
 The launcher is digitally signed by **OnlyG4BB0**, with a DigiCert timestamp. Download it only from here or from the site.
 
 - Certificate fingerprint: `4527AD68C36B9D8800A20DC596CA1E8BDF4CE863`
-- SHA-256 of version 1.2.0: `9d308dbb6771ce8aa41a01ed86ba7ad57f794b04dee5856ba4893535d9510301`
+- SHA-256 of version 1.3.0: `eba271a32f4bfb3f956012214f200f775c94ef23a1c14c25c0030c7899f66518`
 - From 1.2.0 on, the launcher tells you when a new version is out and updates itself when you press Update. It only accepts files signed by OnlyG4BB0. You can turn the check off in Settings.
 
 If someone modifies the file, the launcher notices and warns you. The signature is self-made: Windows does not know the publisher yet and asks for confirmation on first start.
+
+## HD textures
+
+From the HD textures page the launcher enlarges the textures of the map and interiors up to four times with artificial intelligence, **on the user's own PC**. The images come from their copy of the game: there are none to download here or on the site.
+
+| | Full | Quick |
+|---|---|---|
+| What it improves | The whole map and interiors | The textures that cover most of the map, such as roads and walls |
+| Time with an RTX 3060 | About an hour | About a quarter of an hour |
+| Free space | 17 GB, then takes up 9 | 7 GB |
+
+The work can be stopped and resumed, and the textures can be removed from the same page. You need a graphics card with at least 4 GB of memory. The AI is [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN): the launcher downloads it from its official page and checks its fingerprint. Original colours, grain and transparency are put back by our own process.
 
 ## Known issues
 

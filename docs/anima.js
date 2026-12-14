@@ -51,6 +51,32 @@
     const b = quadro.getBoundingClientRect(); quadro.style.setProperty('--q', calmo ? 0 : tra((b.top - vh * .22) / (vh * .6), 0, 1).toFixed(3));
   };
 
+  // --- texture HD: carosello con la linea da trascinare ---
+  const binario = $('.binario');
+  if (binario) {
+    const fig = [...binario.children], conta = $('.conta'), va = [$('.va.indietro'), $('.va.avanti')]; let qui = 0, toccato = false;
+    const posto = f => f.offsetLeft - binario.offsetLeft - (binario.clientWidth - f.offsetWidth) / 2;
+    const vai = n => binario.scrollTo({ left: posto(fig[tra(n, 0, fig.length - 1)]), behavior: calmo ? 'auto' : 'smooth' });
+    const segna = () => {
+      qui = fig.reduce((m, f, i) => Math.abs(posto(f) - binario.scrollLeft) < Math.abs(posto(fig[m]) - binario.scrollLeft) ? i : m, 0); conta.textContent = `${qui + 1} / ${fig.length}`; va[0].disabled = !qui; va[1].disabled = qui === fig.length - 1;
+      for (const f of fig.slice(qui, qui + 2)) f.querySelectorAll('img').forEach(i => i.loading = 'eager');
+    };
+    va[0].onclick = () => vai(qui - 1); va[1].onclick = () => vai(qui + 1); binario.addEventListener('scroll', segna, { passive: true });
+    binario.addEventListener('keydown', e => { if (e.target !== binario) return; const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(qui + d); } });
+    const linee = $$('.cfr').map(b => {
+      const l = b.querySelector('.linea'); let v = 50; const metti = n => { v = tra(n, 0, 100); b.style.setProperty('--t', v + '%'); l.setAttribute('aria-valuenow', Math.round(v)); };
+      const segui = e => { const r = b.getBoundingClientRect(); metti((e.clientX - r.left) / r.width * 100); };
+      // con il mouse si trascina ovunque; con il dito solo la linea, cosi' il resto scorre le scene
+      b.addEventListener('pointerdown', e => { if (e.button || e.pointerType !== 'mouse' && e.target !== l) return; e.preventDefault(); toccato = true; l.focus({ preventScroll: true }); l.setPointerCapture(e.pointerId); segui(e); l.onpointermove = segui; });
+      for (const x of ['pointerup', 'pointercancel']) l.addEventListener(x, () => { l.onpointermove = null; });
+      l.addEventListener('keydown', e => { const d = { ArrowLeft: -5, ArrowRight: 5, ArrowDown: -5, ArrowUp: 5, Home: -100, End: 100 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); toccato = true; metti(v + d); } });
+      return metti;
+    });
+    // la prima volta che si vede, la linea si muove da sola per far capire che si trascina
+    if (!calmo) new IntersectionObserver((v, o) => { if (!v[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(), gira = t => { const p = (t - t0) / 2400; if (toccato || p > 1) { if (!toccato) linee[0](50); return; } linee[0](50 + Math.sin(p * Math.PI * 2) * 26 * (1 - p * .4)); requestAnimationFrame(gira); }; requestAnimationFrame(gira); }, { threshold: .6 }).observe(fig[0]);
+    addEventListener('resize', segna); segna();
+  }
+
   // --- grafico con i tempi reali dei fotogrammi ---
   const tela = $('.grafico canvas'), c = tela.getContext('2d'); let gr = calmo ? 2 : 0, grVia = calmo, grT = 0;
   const disegna = () => {

@@ -119,5 +119,6 @@ La Ultimate Edition mette insieme il lavoro di queste persone. Qui non trovi i l
 
 - [Jetpack Downgrader](https://github.com/Zalexanninev15/Jetpack-Downgrader) di Zalexanninev15, licenza MIT: le patch che portano il gioco alla versione 1.0.
 - [7-Zip](https://www.7-zip.org) di Igor Pavlov, licenza GNU LGPL con restrizione unRAR: apre gli archivi. Il testo della licenza è in [licenze/7-Zip.txt](licenze/7-Zip.txt).
+- [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) di Xintao Wang, Liangbin Xie, Chao Dong e Ying Shan, licenza BSD a 3 clausole, nella versione [ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan), licenza MIT: ingrandisce le texture HD. Non è incluso: il launcher lo scarica dalla pagina ufficiale.
 
 Sei l'autore di una mod e vuoi una correzione o la rimozione dall'elenco? Apri una segnalazione nella pagina Issues.
