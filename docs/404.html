@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- © 2026 OnlyG4BB0. Tutti i diritti riservati. -->
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>404, GTA San Andreas Ultimate Edition</title>
+<link rel="icon" href="https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/img/icona-48.png"><link rel="stylesheet" href="https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/stile.css"></head>
+<body class="perso"><main><p class="grosso">404</p><h1>Qui non c'è niente</h1><p>Questa strada non porta da nessuna parte.</p><a class="tasto" href="https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/?it">Torna al sito</a></main>
+<script>
+const T = {"it": ["Qui non c'è niente", "Questa strada non porta da nessuna parte.", "Torna al sito"], "en": ["Nothing here", "This road leads nowhere.", "Back to the site"], "fr": ["Il n'y a rien ici", "Cette route ne mène nulle part.", "Retour au site"], "de": ["Hier ist nichts", "Diese Straße führt nirgendwohin.", "Zurück zur Website"], "es": ["Aquí no hay nada", "Esta calle no lleva a ninguna parte.", "Volver al sitio"]}, p = location.pathname.match(/\/(en|fr|de|es)\//), l = p ? p[1] : (navigator.language || 'en').slice(0, 2), k = T[l] ? l : 'en', a = document.querySelector('.tasto');
+document.documentElement.lang = k; document.querySelector('h1').textContent = T[k][0]; document.querySelector('h1+p').textContent = T[k][1]; a.textContent = T[k][2]; a.href = 'https://onlyg4bb0.github.io/gta-san-andreas-ultimate-edition/' + (k === 'it' ? '?it' : k + '/');
+</script></body></html>

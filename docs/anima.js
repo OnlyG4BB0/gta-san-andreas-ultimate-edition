@@ -82,7 +82,7 @@
   const scat = $$('.foto'), dia = $('.schermo');
   if (dia) {
     let i = 0, x0 = 0; const im = dia.querySelector('img'), di = dia.querySelector('p');
-    const mostra = k => { i = (k + scat.length) % scat.length; im.src = scat[i].dataset.grande; im.alt = di.textContent = scat[i].textContent; };
+    const mostra = k => { i = (k + scat.length) % scat.length; im.src = scat[i].dataset.grande; im.alt = di.textContent = scat[i].textContent; for (const d of [1, -1]) new Image().src = scat[(i + d + scat.length) % scat.length].dataset.grande; };
     scat.forEach((s, k) => s.addEventListener('click', () => { mostra(k); dia.showModal(); }));
     dia.addEventListener('click', e => { const v = e.target.dataset.v; if (v === '0' || e.target === dia) dia.close(); else if (v) mostra(i + +v); });
     dia.addEventListener('keydown', e => { if (e.key === 'ArrowRight') mostra(i + 1); if (e.key === 'ArrowLeft') mostra(i - 1); });

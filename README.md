@@ -2,7 +2,7 @@
 
 **Italiano** | [English](README.en.md)
 
-Un launcher per Windows che trasforma la tua copia di GTA San Andreas con 66 mod già ottimizzate per stare insieme.
+Un modpack per GTA San Andreas PC con il suo launcher: 66 mod già ottimizzate per stare insieme, installate nell'ordine giusto. Converte da solo il gioco alla versione 1.0 e non tocca l'originale.
 
 **Progetto dei fan, gratuito e non ufficiale.** Non è affiliato né approvato da Rockstar Games o Take-Two Interactive.
 
