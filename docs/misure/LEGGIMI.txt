@@ -1,0 +1,23 @@
+GTA San Andreas Ultimate Edition: misure dei fotogrammi
+© 2026 OnlyG4BB0
+
+prima.csv   partita del 13 dicembre 2026, finita alle 22:38, prima delle ultime correzioni
+dopo.csv    partita del 13 dicembre 2026, finita alle 22:44, con il profilo Ultimate
+
+Colonne: numero del fotogramma, secondi dall'inizio della misura, durata in millisecondi.
+
+COME SONO STATE FATTE
+Un programma esterno ha letto il contatore dei fotogrammi del gioco circa 223 volte al secondo.
+Per questo la durata del singolo fotogramma ha un'incertezza di circa 4,5 ms; media e conteggio totale no.
+Computer: AMD Ryzen 5 5600X, NVIDIA RTX 3060 12 GB, 16 GB di memoria, SSD, 1920x1080 a 60 Hz, Windows 11.
+
+COSA NON DICONO
+Sono due partite libere, non lo stesso percorso ripetuto. Vengono da un solo computer.
+Sono misure dell'autore: nessun laboratorio o ente esterno le ha controllate.
+
+COME VERIFICARLE
+Scarica questi file in una cartella "misure" e il file misure.cat accanto alla cartella. In PowerShell:
+    Test-FileCatalog -Path .\misure -CatalogFilePath .\misure.cat
+Il risultato Valid significa che i file sono identici a quelli firmati.
+    Get-AuthenticodeSignature .\misure.cat | Format-List
+mostra la firma di OnlyG4BB0 e la marca temporale di DigiCert.

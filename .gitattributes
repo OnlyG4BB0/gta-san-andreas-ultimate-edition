@@ -1,0 +1,5 @@
+# I file firmati devono restare identici byte per byte
+docs/misure/* -text
+*.cat binary
+*.cer binary
+*.gz binary
